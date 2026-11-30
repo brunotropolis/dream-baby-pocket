@@ -32,9 +32,9 @@
     '.bk-n em{font-style:normal;font-size:9px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.1em}' +
     '.bk-sep{color:rgba(255,200,61,.6);font-weight:800;font-size:15px;line-height:30px;margin:0 -1px}' +
     '@media(max-width:560px){.bk-bar{padding:15px 16px 16px}.bk-in{gap:10px}.bk-tit{gap:6px}' +
-    '.bk-nome{font-size:12.5px;letter-spacing:.12em}.bk-datas{font-size:10px;padding:3px 8px 3px 6px}' +
+    '.bk-nome{font-size:12.5px;letter-spacing:.12em}.bk-bar .bk-nome{white-space:nowrap;font-size:11.5px;letter-spacing:.03em}.bk-in{gap:8px}.bk-datas{font-size:10px;padding:3px 8px 3px 6px}' +
     '.bk-cd-lbl{display:none}.bk-n i{min-width:31px;font-size:15.5px;padding:5px 3px 4px}.bk-n em{font-size:8.5px}.bk-sep{font-size:13px;line-height:26px}}' +
-    '@media(max-width:350px){.bk-sep{display:none}}' +
+    '@media(max-width:350px){.bk-sep{display:none}.bk-bar .bk-nome{white-space:normal;line-height:1.15}}' +
     '.bk-ult .bk-nd,.bk-ult .bk-sd{display:none}' + /* sáb/dom: sem a casa de dias (é sempre 0) */
     /* preço */
     '.bk-preco{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:10px}.price-card .bk-preco{margin-bottom:14px}' +
@@ -76,7 +76,7 @@
   function dm(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; }
 
   var cal = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8z"/></svg>';
-  var titHtml = '<div class="bk-tit"><div class="bk-nome">SEMANA DA <b>BLACK</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
+  var titHtml = '<div class="bk-tit"><div class="bk-nome">ÚLTIMA SEMANA DA <b>BLACK</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
   var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br>em</span>' : '') +
     '<div class="bk-n bk-nd"><i class="bk-d">0</i><em>dias</em></div><span class="bk-sep bk-sd">:</span>' +
     '<div class="bk-n"><i class="bk-h">00</i><em>horas</em></div><span class="bk-sep">:</span>' +
@@ -86,7 +86,7 @@
   var bar = document.createElement('div');
   bar.className = 'bk-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Semana da Black');
+  bar.setAttribute('aria-label', 'Última semana da Black');
   bar.innerHTML = '<div class="bk-in">' + titHtml + cdHtml(true) + '</div>';
   document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -96,10 +96,10 @@
     var set = function (c, v, html) { document.querySelectorAll('.' + c).forEach(function (e) { if (html) e.innerHTML = v; else e.textContent = v; }); };
     document.documentElement.classList.toggle('bk-ult', w.ultimo);
     if (w.ultimo) {
-      set('bk-nome', 'SEMANA DA <b>BLACK</b>', true);
+      set('bk-nome', 'ÚLTIMA SEMANA DA <b>BLACK</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     } else {
-      set('bk-nome', 'SEMANA DA <b>BLACK</b>', true);
+      set('bk-nome', 'ÚLTIMA SEMANA DA <b>BLACK</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     }
     var r = Math.max(0, w.fimMs - agora()), t = Math.floor(r / 1000);
