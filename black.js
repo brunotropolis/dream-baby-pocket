@@ -2,8 +2,8 @@
    + selo "Preço de Natal" com brilho e "de R$ 97 por R$ 67" no bloco de preço + cupom no link do checkout.
    Um arquivo só, igual em todas as páginas. Desligar = remover a tag <script src="black.js">. */
 (function () {
-  var CUPOM = 'NATAL30';
-  var DE = 'R$ 97';
+  var CUPOM = window.BK_CUPOM || 'NATAL30'; // site do Manual usa NATALESPECIAL (20%)
+  var DE = window.BK_DE || 'R$ 97';
   var OURO = '#E7C77D';
   // quiz (perfis): sem barra no topo pra não tirar a experiência do resultado; contador vai pro bloco do preço
   var MODO = window.BLACK_MODO || (location.hostname.indexOf('perfis.') === 0 || location.pathname.indexOf('/quiz/') === 0 ? 'preco' : 'barra');
@@ -16,7 +16,7 @@
     '.bk-bar{position:sticky;top:0;z-index:10000;background:linear-gradient(180deg,#124532 0%,#0B2F22 100%);color:#fff;' +
     'font-family:Poppins,Quicksand,system-ui,sans-serif;padding:10px 16px 11px;box-shadow:0 6px 20px rgba(0,0,0,.28)}' +
     '.bk-bar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;' +
-    'background:repeating-linear-gradient(90deg,#C8102E 0 18px,' + OURO + ' 18px 24px,#fff 24px 30px,' + OURO + ' 30px 36px);background-size:200% 100%;animation:bk-linha 4s linear infinite}' +
+    'background:repeating-linear-gradient(90deg,#C8102E 0 18px,' + OURO + ' 18px 24px,#fff 24px 30px,' + OURO + ' 30px 36px);background-size:200% 100%;animation:bk-linha 240s linear infinite}' +
     '.bk-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}' +
     '.bk-tit{display:flex;flex-direction:column;align-items:flex-start;gap:7px}' +
     '.bk-nome{font-size:15px;font-weight:800;letter-spacing:.16em;line-height:1;color:#fff}' +
@@ -128,6 +128,15 @@
     var box = document.createElement('div'); box.className = 'bk-preco'; box.innerHTML = selo;
     b.insertBefore(box, alvo || b.firstChild);
     
+  });
+
+  // Manual do Recém-Nascido (.mrn-dealbox): selo + 'de R$ 697 por apenas' + etiqueta do desconto
+  document.querySelectorAll('.mrn-dealbox').forEach(function (b) {
+    if (b.querySelector('.bk-preco')) return;
+    var por = b.querySelector('.mrn-por'); if (por) por.remove();
+    var box = document.createElement('div'); box.className = 'bk-preco';
+    box.innerHTML = selo + '<span class="bk-de">de <s>' + DE + '</s> por apenas' + (window.BK_ECO ? ' <span class="bk-eco">' + window.BK_ECO + '</span>' : '') + '</span>';
+    b.insertBefore(box, b.firstChild);
   });
 
   tick(); setInterval(tick, 1000);
