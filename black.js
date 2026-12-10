@@ -1,4 +1,4 @@
-/* SEMANA DE NATAL ANTECIPADA (07/12, era a Semana da Black: mesma estrutura, cores de Natal, cupom NATAL30), barra no topo + contador (semana de segunda a domingo, conta até domingo 23h59 BRT; renova sozinho)
+/* SEMANA DE NATAL ESPECIAL (07/12, era a Semana da Black: mesma estrutura, cores de Natal, cupom NATAL30), barra no topo + contador (semana de segunda a domingo, conta até domingo 23h59 BRT; renova sozinho)
    + selo "Preço de Natal" com brilho e "de R$ 97 por R$ 67" no bloco de preço + cupom no link do checkout.
    Um arquivo só, igual em todas as páginas. Desligar = remover a tag <script src="black.js">. */
 (function () {
@@ -62,6 +62,20 @@
     '@keyframes bk-brilho{0%{left:-60%}55%,100%{left:130%}}' +
     '@keyframes bk-linha{0%{background-position:200% 0}100%{background-position:-200% 0}}' +
     '@media (prefers-reduced-motion:reduce){.bk-selo,.bk-selo:after,.bk-bar:after{animation:none}}';
+  /* 10/12 (Bruno): versao vermelho-escura, numeros em caixinha clara, 'Antecipada' virou 'Especial'. Voltar ao verde = apagar este bloco. */
+  css += '' +
+    ".bk-bar{background:linear-gradient(180deg,#A30F26 0%,#6B0717 100%)}" +
+    ".bk-bar:after{height:3px;background:repeating-linear-gradient(90deg,#1E7A4C 0 18px,#E7C77D 18px 24px,#fff 24px 30px,#E7C77D 30px 36px);background-size:200% 100%}" +
+    ".bk-box{background:radial-gradient(120% 90% at 50% 0%,#B3132C 0%,#7D0A1C 55%,#57040F 100%);border:2px solid #F0D28A;max-width:360px;padding:18px 14px 16px;gap:13px}" +
+    ".bk-nome b{color:#FFDF8E}.bk-box .bk-nome{font-size:15px;letter-spacing:.06em;white-space:nowrap}.bk-box .bk-arv{width:19px;height:22px}" +
+    ".bk-datas{background:rgba(60,2,10,.55);border-color:#F0D28A;color:#FFDF8E}.bk-datas i{color:#fff}" +
+    ".bk-n i{background:linear-gradient(180deg,#FFFDF6,#FBE9C4);border-color:#F0D28A;color:#8A0B1E;box-shadow:0 3px 8px rgba(40,0,8,.45)}" +
+    ".bk-n em{color:#fff;font-weight:800}.bk-sep,.bk-cd-lbl{color:#FFDF8E}" +
+    ".bk-box .bk-n i{min-width:50px;font-size:26px;padding:9px 4px 8px}.bk-box .bk-n em{font-size:10px}.bk-box .bk-sep{font-size:20px;line-height:44px}.bk-box .bk-cd{gap:5px}" +
+    ".bk-box .bk-cd .bk-gorro{width:30px;height:27px;left:-12px;top:-16px}" +
+    ".bk-gorro path:first-child{fill:#1E7A4C}.bk-gorro path:nth-child(2){fill:#125534}" +
+    "@media(max-width:560px){.bk-box .bk-nome{font-size:13.5px}.bk-bar .bk-n i{min-width:31px;font-size:16px}.bk-box .bk-n i{min-width:46px;font-size:24px}}" +
+    "@media(max-width:350px){.bk-box .bk-nome{font-size:12px;letter-spacing:.02em}.bk-box .bk-n i{min-width:42px;font-size:21px}}";
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // 30/11 (Bruno): volta o normal, semana de segunda a domingo, conta até domingo 23h59 BRT (no domingo some a casa de dias).
@@ -80,7 +94,7 @@
   function dm(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; }
 
   var cal = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8z"/></svg>';
-  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'SEMANA DE NATAL&nbsp;<b>ANTECIPADA</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
+  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
   var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br>em</span>' : '') +
     '<div class="bk-n bk-nd">' + GORRO + '<i class="bk-d">0</i><em>dias</em></div><span class="bk-sep bk-sd">:</span>' +
     '<div class="bk-n"><i class="bk-h">00</i><em>horas</em></div><span class="bk-sep">:</span>' +
@@ -90,7 +104,7 @@
   var bar = document.createElement('div');
   bar.className = 'bk-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Semana de Natal Antecipada');
+  bar.setAttribute('aria-label', 'Semana de Natal Especial');
   bar.innerHTML = '<div class="bk-in">' + titHtml + cdHtml(true) + '</div>';
   document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -100,10 +114,10 @@
     var set = function (c, v, html) { document.querySelectorAll('.' + c).forEach(function (e) { if (html) e.innerHTML = v; else e.textContent = v; }); };
     document.documentElement.classList.toggle('bk-ult', w.ultimo);
     if (w.ultimo) {
-      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ANTECIPADA</b>', true);
+      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     } else {
-      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ANTECIPADA</b>', true);
+      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     }
     var r = Math.max(0, w.fimMs - agora()), t = Math.floor(r / 1000);
