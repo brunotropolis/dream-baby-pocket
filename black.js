@@ -94,7 +94,7 @@
   function dm(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; }
 
   var cal = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8z"/></svg>';
-  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
+  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'ÚLTIMA SEMANASEMANA DE NATAL&nbsp;<b>ESPECIAL</b>nbsp;<b>DE NATAL</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
   var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br>em</span>' : '') +
     '<div class="bk-n bk-nd">' + GORRO + '<i class="bk-d">0</i><em>dias</em></div><span class="bk-sep bk-sd">:</span>' +
     '<div class="bk-n"><i class="bk-h">00</i><em>horas</em></div><span class="bk-sep">:</span>' +
@@ -104,7 +104,7 @@
   var bar = document.createElement('div');
   bar.className = 'bk-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Semana de Natal Especial');
+  bar.setAttribute('aria-label', 'Última semana de Natal');
   bar.innerHTML = '<div class="bk-in">' + titHtml + cdHtml(true) + '</div>';
   document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -114,10 +114,10 @@
     var set = function (c, v, html) { document.querySelectorAll('.' + c).forEach(function (e) { if (html) e.innerHTML = v; else e.textContent = v; }); };
     document.documentElement.classList.toggle('bk-ult', w.ultimo);
     if (w.ultimo) {
-      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b>', true);
+      set('bk-nome', ARVORE + 'ÚLTIMA SEMANASEMANA DE NATAL&nbsp;<b>ESPECIAL</b>nbsp;<b>DE NATAL</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     } else {
-      set('bk-nome', ARVORE + 'SEMANA DE NATAL&nbsp;<b>ESPECIAL</b>', true);
+      set('bk-nome', ARVORE + 'ÚLTIMA SEMANASEMANA DE NATAL&nbsp;<b>ESPECIAL</b>nbsp;<b>DE NATAL</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     }
     var r = Math.max(0, w.fimMs - agora()), t = Math.floor(r / 1000);
