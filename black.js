@@ -103,6 +103,18 @@
     "@media(max-width:560px){.bk-f2 .bk-bar{padding:11px 12px 12px}.bk-f2 .bk-bar .bk-frase{font-size:12.5px;margin-top:8px}.bk-f2 .bk-box .bk-frase{font-size:12px;letter-spacing:0}.bk-f1 .bk-bar .bk-nome{font-size:10.5px;letter-spacing:0}.bk-f1 .bk-bar .bk-in{gap:6px}.bk-f1 .bk-box .bk-nome{font-size:13px}}" +
     "@media(max-width:374px){.bk-f1 .bk-bar .bk-sep{display:none}}" +
     "@media(max-width:350px){.bk-f1 .bk-bar .bk-nome{font-size:9.5px}.bk-f1 .bk-box .bk-nome{font-size:10.5px;letter-spacing:0}.bk-f1 .bk-box .bk-nome .bk-arv{width:15px;height:15px;margin-right:4px}.bk-f1 .bk-bar .bk-gorro{display:none}.bk-f2 .bk-bar .bk-frase{font-size:11.5px}}";
+  // desktop (>= 980px): um conjunto só, centralizado: chamada (frase embaixo) | datas | termina em + contador. Celular não muda.
+  css += '' +
+    ".bk-bar .bk-fr-d{display:none!important}" +
+    "@media(min-width:561px){.bk-bar .bk-cd-lbl{white-space:nowrap}.bk-bar .bk-cd-lbl br{display:none}}" +
+    "@media(min-width:980px){.bk-bar{padding:14px 24px 15px}.bk-bar .bk-in{max-width:1080px;justify-content:center;gap:40px}" +
+    ".bk-bar .bk-tit{display:grid;grid-template-columns:auto auto;column-gap:40px;row-gap:6px;align-items:center}" +
+    ".bk-bar .bk-nome{grid-column:1;grid-row:1;font-size:18px;letter-spacing:.08em;white-space:nowrap}.bk-bar .bk-arv{width:24px;height:24px;margin-right:9px}" +
+    ".bk-bar .bk-datas{grid-column:2;grid-row:1;font-size:12.5px;padding:7px 13px 7px 11px;border-radius:8px}" +
+    ".bk-f2 .bk-bar .bk-fr-d{display:block!important;grid-column:1;grid-row:2;margin:0 0 0 45px;font-size:14px;letter-spacing:0;text-align:left;white-space:nowrap}.bk-f2 .bk-bar .bk-datas{grid-row:1 / 3}.bk-f2 .bk-bar .bk-nome .bk-arv{width:34px;height:34px;margin:0 11px -24px 0}" +
+    ".bk-bar .bk-fr-m{display:none!important}" +
+    ".bk-bar .bk-cd{gap:5px}.bk-bar .bk-cd-lbl{font-size:12px;letter-spacing:.06em;margin:0 16px 14px 0}" +
+    ".bk-bar .bk-n i{min-width:40px;font-size:20px;padding:7px 4px 6px}.bk-bar .bk-sep{line-height:33px}}";
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // 30/11 (Bruno): volta o normal, semana de segunda a domingo, conta até domingo 23h59 BRT (no domingo some a casa de dias).
@@ -122,7 +134,7 @@
 
   var cal = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8z"/></svg>';
   var titHtml = '<div class="bk-tit"><div class="bk-nome">' + icone() + fase().nome + '</div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
-  var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br>em</span>' : '') +
+  var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br> em</span>' : '') +
     '<div class="bk-n bk-nd">' + GORRO + '<i class="bk-d">0</i><em>dias</em></div><span class="bk-sep bk-sd">:</span>' +
     '<div class="bk-n"><i class="bk-h">00</i><em>horas</em></div><span class="bk-sep">:</span>' +
     '<div class="bk-n"><i class="bk-m">00</i><em>min</em></div><span class="bk-sep">:</span>' +
@@ -132,7 +144,7 @@
   bar.className = 'bk-bar';
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', fase().rotulo);
-  bar.innerHTML = '<div class="bk-in">' + titHtml + cdHtml(true) + '</div><div class="bk-frase"></div>';
+  bar.innerHTML = '<div class="bk-in">' + titHtml.replace('</div><div class="bk-datas">', '</div><div class="bk-frase bk-fr-d"></div><div class="bk-datas">') + cdHtml(true) + '</div><div class="bk-frase bk-fr-m"></div>';
   document.body.insertBefore(bar, document.body.firstChild);
   }
 
