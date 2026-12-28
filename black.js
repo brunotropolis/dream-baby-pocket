@@ -1,16 +1,16 @@
-/* SEMANA DE NATAL ESPECIAL (07/12, era a Semana da Black: mesma estrutura, cores de Natal, cupom NATAL30), barra no topo + contador (semana de segunda a domingo, conta até domingo 23h59 BRT; renova sozinho)
-   + selo "Preço de Natal" com brilho e "de R$ 97 por R$ 67" no bloco de preço + cupom no link do checkout.
+/* SEMANA DE ANO NOVO (28/12/2026): mesma estrutura do contador de Natal, azul-noite, dourado e fogos. Contador de segunda a domingo 23h59 BRT; renova sozinho.
+   + selo "Preço de Ano Novo" com brilho e "de R$ 97 por R$ 67" no bloco de preço + cupom no link do checkout.
    Um arquivo só, igual em todas as páginas. Desligar = remover a tag <script src="black.js">. */
 (function () {
-  var CUPOM = window.BK_CUPOM || 'NATAL30'; // site do Manual usa NATALESPECIAL (20%)
+  var CUPOM = window.BK_CUPOM || 'ANONOVO30'; // site do Manual usa ANONOVOESPECIAL (20%)
   var DE = window.BK_DE || 'R$ 97';
   var OURO = '#E7C77D';
   // quiz (perfis): sem barra no topo pra não tirar a experiência do resultado; contador vai pro bloco do preço
   var MODO = window.BLACK_MODO || (location.hostname.indexOf('perfis.') === 0 || location.pathname.indexOf('/quiz/') === 0 ? 'preco' : 'barra');
 
-  // enfeites de Natal (07/12, Bruno): gorro de Papai Noel e arvore em SVG, vermelho pra contrastar com o verde/dourado
-  var GORRO = '<svg class="bk-gorro" viewBox="0 0 32 28" aria-hidden="true"><path d="M5 21C7 11 13 5 21 5c4 0 7 3 7 7l-3 1c-1-2-3-3-4-2 1 4 2 7 4 10z" fill="#C8102E"/><path d="M21 5c4 0 7 3 7 7l-3 1c-1-2-3-3-4-2z" fill="#9E0B23"/><rect x="3" y="19" width="24" height="7" rx="3.5" fill="#fff"/><circle cx="27" cy="13" r="3.4" fill="#fff"/></svg>';
-  var ARVORE = '<svg class="bk-arv" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 5l6 7h-3l5 6h-4l5 6H3l5-6H4l5-6H6z" fill="#2E9D62"/><path d="M12 5l6 7h-3l5 6h-4l5 6h-9z" fill="#23824F"/><rect x="10" y="24" width="4" height="3" fill="#8B5A2B"/><path d="M12 0.5l1.2 2.5 2.7.3-2 1.8.6 2.7L12 6.4 9.5 7.8l.6-2.7-2-1.8 2.7-.3z" fill="#F2C94C"/><circle cx="9.5" cy="15" r="1.3" fill="#E0233F"/><circle cx="14.5" cy="11.5" r="1.1" fill="#F2C94C"/><circle cx="15" cy="20.5" r="1.3" fill="#E0233F"/><circle cx="8" cy="21.5" r="1.1" fill="#F2C94C"/><circle cx="12.5" cy="17" r="1" fill="#fff"/></svg>';
+  // enfeites de Ano Novo (28/12): fogos em SVG no lugar do gorro e da arvore
+  var GORRO = '<svg class="bk-gorro" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M21.0 16.0L27.0 16.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 19.5L23.8 23.8" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M16.0 21.0L16.0 27.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 19.5L8.2 23.8" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M11.0 16.0L5.0 16.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 12.5L8.2 8.2" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M16.0 11.0L16.0 5.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 12.5L23.8 8.2" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M22.5 18.7L25.2 19.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M18.7 22.5L19.8 25.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M13.3 22.5L12.2 25.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 18.7L6.8 19.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 13.3L6.8 12.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M13.3 9.5L12.2 6.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M18.7 9.5L19.8 6.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M22.5 13.3L25.2 12.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><circle cx="30.2" cy="16.0" r="1.3" fill="#FFD978"/><circle cx="26.0" cy="26.0" r="1.3" fill="#FFD978"/><circle cx="16.0" cy="30.2" r="1.3" fill="#FFD978"/><circle cx="6.0" cy="26.0" r="1.3" fill="#FFD978"/><circle cx="1.8" cy="16.0" r="1.3" fill="#FFD978"/><circle cx="6.0" cy="6.0" r="1.3" fill="#FFD978"/><circle cx="16.0" cy="1.8" r="1.3" fill="#FFD978"/><circle cx="26.0" cy="6.0" r="1.3" fill="#FFD978"/><circle cx="27.8" cy="20.9" r="1.1" fill="#9FC2FF"/><circle cx="20.9" cy="27.8" r="1.1" fill="#9FC2FF"/><circle cx="11.1" cy="27.8" r="1.1" fill="#9FC2FF"/><circle cx="4.2" cy="20.9" r="1.1" fill="#9FC2FF"/><circle cx="4.2" cy="11.1" r="1.1" fill="#9FC2FF"/><circle cx="11.1" cy="4.2" r="1.1" fill="#9FC2FF"/><circle cx="20.9" cy="4.2" r="1.1" fill="#9FC2FF"/><circle cx="27.8" cy="11.1" r="1.1" fill="#9FC2FF"/><circle cx="16" cy="16" r="2" fill="#fff"/></svg>';
+  var ARVORE = '<svg class="bk-arv" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M21.0 16.0L27.0 16.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 19.5L23.8 23.8" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M16.0 21.0L16.0 27.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 19.5L8.2 23.8" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M11.0 16.0L5.0 16.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 12.5L8.2 8.2" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M16.0 11.0L16.0 5.0" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M19.5 12.5L23.8 8.2" stroke="#FFD978" stroke-width="2.2" stroke-linecap="round"/><path d="M22.5 18.7L25.2 19.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M18.7 22.5L19.8 25.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M13.3 22.5L12.2 25.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 18.7L6.8 19.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 13.3L6.8 12.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M13.3 9.5L12.2 6.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M18.7 9.5L19.8 6.8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><path d="M22.5 13.3L25.2 12.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/><circle cx="30.2" cy="16.0" r="1.3" fill="#FFD978"/><circle cx="26.0" cy="26.0" r="1.3" fill="#FFD978"/><circle cx="16.0" cy="30.2" r="1.3" fill="#FFD978"/><circle cx="6.0" cy="26.0" r="1.3" fill="#FFD978"/><circle cx="1.8" cy="16.0" r="1.3" fill="#FFD978"/><circle cx="6.0" cy="6.0" r="1.3" fill="#FFD978"/><circle cx="16.0" cy="1.8" r="1.3" fill="#FFD978"/><circle cx="26.0" cy="6.0" r="1.3" fill="#FFD978"/><circle cx="27.8" cy="20.9" r="1.1" fill="#9FC2FF"/><circle cx="20.9" cy="27.8" r="1.1" fill="#9FC2FF"/><circle cx="11.1" cy="27.8" r="1.1" fill="#9FC2FF"/><circle cx="4.2" cy="20.9" r="1.1" fill="#9FC2FF"/><circle cx="4.2" cy="11.1" r="1.1" fill="#9FC2FF"/><circle cx="11.1" cy="4.2" r="1.1" fill="#9FC2FF"/><circle cx="20.9" cy="4.2" r="1.1" fill="#9FC2FF"/><circle cx="27.8" cy="11.1" r="1.1" fill="#9FC2FF"/><circle cx="16" cy="16" r="2" fill="#fff"/></svg>';
   var css = '' +
     /* barra */
     '.bk-bar{position:sticky;top:0;z-index:10000;background:linear-gradient(180deg,#124532 0%,#0B2F22 100%);color:#fff;' +
@@ -62,20 +62,22 @@
     '@keyframes bk-brilho{0%{left:-60%}55%,100%{left:130%}}' +
     '@keyframes bk-linha{0%{background-position:200% 0}100%{background-position:-200% 0}}' +
     '@media (prefers-reduced-motion:reduce){.bk-selo,.bk-selo:after,.bk-bar:after{animation:none}}';
-  /* 10/12 (Bruno): versao vermelho-escura, numeros em caixinha clara, 'Antecipada' virou 'Especial'. Voltar ao verde = apagar este bloco. */
+  /* tema Ano Novo (28/12). Voltar ao Natal = backup gestor-trafego/backups/black.PRE-ULTIMA-SEMANA-20261228.js */
   css += '' +
-    ".bk-bar{background:linear-gradient(180deg,#A30F26 0%,#6B0717 100%)}" +
-    ".bk-bar:after{height:3px;background:repeating-linear-gradient(90deg,#1E7A4C 0 18px,#E7C77D 18px 24px,#fff 24px 30px,#E7C77D 30px 36px);background-size:200% 100%}" +
-    ".bk-box{background:radial-gradient(120% 90% at 50% 0%,#B3132C 0%,#7D0A1C 55%,#57040F 100%);border:2px solid #F0D28A;max-width:360px;padding:18px 14px 16px;gap:13px}" +
-    ".bk-nome b{color:#FFDF8E}.bk-box .bk-nome{font-size:15px;letter-spacing:.06em;white-space:nowrap}.bk-box .bk-arv{width:19px;height:22px}" +
-    ".bk-datas{background:rgba(60,2,10,.55);border-color:#F0D28A;color:#FFDF8E}.bk-datas i{color:#fff}" +
-    ".bk-n i{background:linear-gradient(180deg,#FFFDF6,#FBE9C4);border-color:#F0D28A;color:#8A0B1E;box-shadow:0 3px 8px rgba(40,0,8,.45)}" +
-    ".bk-n em{color:#fff;font-weight:800}.bk-sep,.bk-cd-lbl{color:#FFDF8E}" +
+    ".bk-bar{background:linear-gradient(180deg,#1B2C66 0%,#0A1230 100%)}" +
+    ".bk-bar:after{height:3px;background:linear-gradient(90deg,#B98A2E,#FFE9A8,#B98A2E,#FFE9A8,#B98A2E);background-size:200% 100%}" +
+    ".bk-box{background:radial-gradient(120% 90% at 50% 0%,#2A4190 0%,#14204F 55%,#0A1230 100%);border:2px solid #F0D28A;max-width:360px;padding:18px 14px 16px;gap:13px}" +
+    ".bk-nome b{color:#FFD978}.bk-box .bk-nome{font-size:16px;letter-spacing:.06em;white-space:nowrap}" +
+    ".bk-arv{width:20px;height:20px;margin-right:6px}.bk-box .bk-arv{width:24px;height:24px}" +
+    ".bk-datas{background:rgba(6,11,32,.6);border-color:#F0D28A;color:#FFD978}.bk-datas i{color:#fff}" +
+    ".bk-n i{background:linear-gradient(180deg,#FFFFFF,#F6E3B0);border-color:#F0D28A;color:#14204F;box-shadow:0 3px 8px rgba(3,6,20,.5)}" +
+    ".bk-n em{color:#fff;font-weight:800}.bk-sep,.bk-cd-lbl{color:#FFD978}" +
     ".bk-box .bk-n i{min-width:50px;font-size:26px;padding:9px 4px 8px}.bk-box .bk-n em{font-size:10px}.bk-box .bk-sep{font-size:20px;line-height:44px}.bk-box .bk-cd{gap:5px}" +
-    ".bk-box .bk-cd .bk-gorro{width:30px;height:27px;left:-12px;top:-16px}" +
-    ".bk-gorro path:first-child{fill:#1E7A4C}.bk-gorro path:nth-child(2){fill:#125534}" +
-    "@media(max-width:560px){.bk-box .bk-nome{font-size:13.5px}.bk-bar .bk-n i{min-width:31px;font-size:16px}.bk-box .bk-n i{min-width:46px;font-size:24px}}" +
-    "@media(max-width:350px){.bk-box .bk-nome{font-size:12px;letter-spacing:.02em}.bk-box .bk-n i{min-width:42px;font-size:21px}}";
+    ".bk-cd .bk-gorro{width:24px;height:24px;left:-12px;top:-12px;transform:none}.bk-box .bk-cd .bk-gorro{width:32px;height:32px;left:-16px;top:-16px}" +
+    ".bk-selo{background:linear-gradient(180deg,#22367C,#0F1A44)}.bk-selo b{color:#FFD978}.bk-selo .bk-arv{width:18px;height:18px}.bk-selow .bk-gorro{width:32px;height:32px;left:-14px;top:-15px;transform:none}" +
+    ".bk-eco{background:#14204F}" +
+    "@media(max-width:560px){.bk-bar .bk-arv{width:16px;height:16px;margin-right:4px}.bk-bar .bk-nome{font-size:12.5px}.bk-box .bk-nome{font-size:15px}.bk-bar .bk-n i{min-width:31px;font-size:16px}.bk-box .bk-n i{min-width:46px;font-size:24px}.bk-bar .bk-cd .bk-gorro{width:20px;height:20px;left:-9px;top:-10px}}" +
+    "@media(max-width:350px){.bk-bar .bk-nome{white-space:nowrap;font-size:10px;letter-spacing:0}.bk-bar .bk-arv{width:13px;height:13px;margin-right:3px}.bk-bar .bk-n i{min-width:28px;font-size:14px}.bk-box .bk-nome{font-size:13px;letter-spacing:.02em}.bk-box .bk-n i{min-width:42px;font-size:21px}}";
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   // 30/11 (Bruno): volta o normal, semana de segunda a domingo, conta até domingo 23h59 BRT (no domingo some a casa de dias).
@@ -94,7 +96,7 @@
   function dm(d) { return d.getUTCDate() + ' ' + MES[d.getUTCMonth()]; }
 
   var cal = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path fill="currentColor" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8z"/></svg>';
-  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'ÚLTIMA SEMANA&nbsp;<b>DE NATAL</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
+  var titHtml = '<div class="bk-tit"><div class="bk-nome">' + ARVORE + 'SEMANA DE&nbsp;<b>ANO NOVO</b></div><div class="bk-datas">' + cal + '<span class="bk-datas-txt"></span></div></div>';
   var cdHtml = function (lbl) { return '<div class="bk-cd" aria-live="off">' + (lbl ? '<span class="bk-cd-lbl">termina<br>em</span>' : '') +
     '<div class="bk-n bk-nd">' + GORRO + '<i class="bk-d">0</i><em>dias</em></div><span class="bk-sep bk-sd">:</span>' +
     '<div class="bk-n"><i class="bk-h">00</i><em>horas</em></div><span class="bk-sep">:</span>' +
@@ -104,7 +106,7 @@
   var bar = document.createElement('div');
   bar.className = 'bk-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Última semana de Natal');
+  bar.setAttribute('aria-label', 'Semana de Ano Novo');
   bar.innerHTML = '<div class="bk-in">' + titHtml + cdHtml(true) + '</div>';
   document.body.insertBefore(bar, document.body.firstChild);
   }
@@ -114,10 +116,10 @@
     var set = function (c, v, html) { document.querySelectorAll('.' + c).forEach(function (e) { if (html) e.innerHTML = v; else e.textContent = v; }); };
     document.documentElement.classList.toggle('bk-ult', w.ultimo);
     if (w.ultimo) {
-      set('bk-nome', ARVORE + 'ÚLTIMA SEMANA&nbsp;<b>DE NATAL</b>', true);
+      set('bk-nome', ARVORE + 'SEMANA DE&nbsp;<b>ANO NOVO</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     } else {
-      set('bk-nome', ARVORE + 'ÚLTIMA SEMANA&nbsp;<b>DE NATAL</b>', true);
+      set('bk-nome', ARVORE + 'SEMANA DE&nbsp;<b>ANO NOVO</b>', true);
       set('bk-datas-txt', dm(w.ini) + ' <i>até</i> ' + dm(w.fimDia), true);
     }
     var r = Math.max(0, w.fimMs - agora()), t = Math.floor(r / 1000);
@@ -128,7 +130,7 @@
     set('bk-s', p(t % 60));
   }
 
-  var selo = MODO === 'preco' ? '<div class="bk-box">' + titHtml + cdHtml(false) + '</div>' : '<span class="bk-selow">' + GORRO + '<span class="bk-selo">' + ARVORE + 'Preço de <b>Natal</b></span></span>';
+  var selo = MODO === 'preco' ? '<div class="bk-box">' + titHtml + cdHtml(false) + '</div>' : '<span class="bk-selow">' + GORRO + '<span class="bk-selo">' + ARVORE + 'Preço de <b>Ano Novo</b></span></span>';
   var eco = '';
   // páginas Dream Baby (.preco-valor .de "Por apenas")
   document.querySelectorAll('.preco-valor').forEach(function (b) {
